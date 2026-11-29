@@ -6,7 +6,7 @@
 #include <GLFW/glfw3.h>
 #undef GL_INVALID_INDEX
 #undef GL_TIMEOUT_IGNORED
-#include <glad.h>
+#include <external/glad.h>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>

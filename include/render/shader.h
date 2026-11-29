@@ -1,6 +1,6 @@
 #pragma once
 
-#include "glad.h"
+#include <external/glad.h>
 #include <string>
 
 namespace cedis {

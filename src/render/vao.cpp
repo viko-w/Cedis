@@ -1,5 +1,5 @@
-#include "vao.h"
-#include "glad.h"
+#include <render/vao.h>
+#include <external/glad.h>
 
 namespace cedis {
     VAO::VAO(){

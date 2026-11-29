@@ -1,24 +1,27 @@
-#include "noise.h"
+#include <procedural/noise.h>
 
+#include <external/stb_image_write.h>
 #include <cmath>
 #include <cstdint>
 #include <ctime>
-#include <stb_image_write.h>
 #include <glm/ext/scalar_uint_sized.hpp>
 
 namespace cedis {
     int Noise::noiseSeed = 0;
 
     
-    std::vector<std::vector<uint8_t>> Noise::composePerlin(ComposeMethod method, Perlin p1, Perlin p2){
-        std::vector<std::vector<uint8_t>> result = genPerlinNoise(p1);
-        std::vector<std::vector<uint8_t>> perlin1 = genPerlinNoise(p2);
+    std::vector<std::vector<uint32_t>> Noise::composePerlin(ComposeMethod method, Perlin p1, Perlin p2, uint8_t maxComposeValue){
+        std::vector<std::vector<uint32_t>> result = genPerlinNoise(p1);
+        std::vector<std::vector<uint32_t>> perlin1 = genPerlinNoise(p2);
+
+        if(maxComposeValue == 0) maxComposeValue = 1;
+        float composeValue = maxComposeValue / 255.0f;
 
         for(int x = 0; x < result.size(); x++){
             for(int y = 0; y < result[x].size(); y++){
                 float value;
-                if(method == ADDITION) value = result[x][y] + perlin1[x][y];
-                else if(method == MULTIPLICATION) value = result[x][y] * perlin1[x][y];
+                if(method == ADDITION) value = result[x][y] + perlin1[x][y] * composeValue;
+                else if(method == MULTIPLICATION) value = result[x][y] * perlin1[x][y] * composeValue;
                 result[x][y] = value;
             }
         }
@@ -26,7 +29,7 @@ namespace cedis {
         return result;
     }
 
-    std::vector<std::vector<uint8_t>> Noise::genPerlinNoise(Noise::Perlin p){
+    std::vector<std::vector<uint32_t>> Noise::genPerlinNoise(Noise::Perlin p){
         if(p.seed == 0) {
             srand(time(0));
             p.seed = rand();
@@ -40,7 +43,7 @@ namespace cedis {
         noiseSeed = p.seed;
 
         glm::uint8 *pixels = new glm::uint8[(p.width * 2) * (p.height * 2) * 4];
-        std::vector<std::vector<uint8_t>> data;
+        std::vector<std::vector<uint32_t>> data;
 
         for (int x = 0; x < p.width * 2; x++){
             data.push_back({ });

@@ -1,13 +1,13 @@
-#include "render.h"
+#include <render/render.h>
 
-#include "glad.h"
-#include "model.h"
-#include "shader.h"
-#include "vbo.h"
+#include <render/model.h>
+#include <render/shader.h>
+#include <render/vbo.h>
+
+#include <external/glad.h>
+#include <external/stb_image_write.h>
 
 #include <cstring>
-#include <stb_image_write.h>
-
 #include <GLFW/glfw3.h>
 #include <cstddef>
 #include <cstdlib>
@@ -176,13 +176,13 @@ namespace cedis{
 
     Model Render::genLandscape(int seed){
         int mWidth, mHeight;
-        int tWidth = 200;
-        int tHeight = 200;
+        int tWidth = 800;
+        int tHeight = 800;
 
         Noise::Perlin p1{ seed, tWidth, tHeight};
-        Noise::Perlin p2 = {0, tWidth, tHeight};
+        Noise::Perlin p2 = {Noise::getSeed() + 1, tWidth, tHeight};
         p2.contrast = 2;
-        std::vector<std::vector<uint8_t>> pixels = Noise::composePerlin(ADDITION, p1, p2);
+        std::vector<std::vector<uint32_t>> pixels = Noise::composePerlin(ADDITION, p1, p2, 2);
         std::vector<Vertex> vertices;
 
         for(int i = 0; i < pixels.size(); i++){

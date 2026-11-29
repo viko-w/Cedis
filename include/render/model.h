@@ -1,20 +1,19 @@
 #pragma once
 
-#include <cstddef>
+#include <render/camera.h>
+#include <render/mesh.h>
+#include <render/texture.h>
+#include <render/vbo.h>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float2.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/ext/vector_float4.hpp>
 #include <glm/fwd.hpp>
-#include <json.hpp>
-#include <optional>
+#include <external/json.hpp>
+#include <external/glad.h>
 #include <string>
 #include <vector>
-#include "camera.h"
-#include "glad.h"
-#include "mesh.h"
-#include "texture.h"
-#include "vbo.h"
+
 
 using json = nlohmann::json;
 
