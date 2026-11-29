@@ -16,6 +16,7 @@ set(SOURCE_FILES
     src/render/camera.cpp
     src/render/mesh.cpp
     src/render/model.cpp
+    src/render/noise.cpp
     src/render/vbo.cpp
     src/render/ebo.cpp
     src/render/vao.cpp
@@ -24,18 +25,18 @@ set(SOURCE_FILES
     src/include/stb.cpp
 )
 
-include(FetchContent)
-FetchContent_Declare(
-    cpptui
-    GIT_REPOSITORY https://github.com/jonoton/cpp-tui.git
-    GIT_TAG        main
-)
-FetchContent_MakeAvailable(cpptui)
+#include(FetchContent)
+#FetchContent_Declare(
+#    cpptui
+#    GIT_REPOSITORY https://github.com/jonoton/cpp-tui.git
+#    GIT_TAG        main
+#)
+#FetchContent_MakeAvailable(cpptui)
 
 add_executable(cedis ${SOURCE_FILES})
 
 target_include_directories(cedis PRIVATE src/include)
-target_link_libraries(cedis PRIVATE cpptui::cpptui glfw GL)
+target_link_libraries(cedis PRIVATE glfw GL) #cpptui::cpptui)
 
 file(CREATE_LINK ${CMAKE_BINARY_DIR}/compile_commands.json
                  ${CMAKE_SOURCE_DIR}/compile_commands.json SYMBOLIC)

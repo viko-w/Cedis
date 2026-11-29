@@ -1,7 +1,7 @@
 #pragma once
 
 #include "camera.h"
-#include "mesh.h"
+#include "noise.h"
 #include "model.h"
 #include "shader.h"
 #include "texture.h"
@@ -27,11 +27,6 @@ namespace cedis {
 
         // Temporary random generator
         Model genLandscape(int seed = 0);
-        std::vector<std::vector<float>> genPerlinNoise(int seed = 0);
-        float perlin(float x, float y);
-        float dotGridGradient(int ix, int iy, float x, float y);
-        glm::vec2 randomGradient(int ix, int iy);
-        float interpolate(float a0, float a1, float w);
 
         GLFWwindow* m_window;
         GLuint texture;
@@ -45,7 +40,6 @@ namespace cedis {
         double crntTime = 0.0f;
         double timeDiff;
         unsigned int counter = 0;
-        int noiseSeed = 0;
 
     };
 }
