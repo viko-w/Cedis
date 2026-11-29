@@ -146,6 +146,7 @@ namespace cedis{
             camera->updateMatrix(45.0f, nearPlane, farPlane);
 
             player->getModel()->draw(*shaderProgram, *camera, player->getPosition());
+            camera->Position = player->getPosition() + glm::vec3(0, 100, 0);
 
             
             // Swap front and back buffers
