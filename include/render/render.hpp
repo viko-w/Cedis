@@ -4,6 +4,7 @@
 #include <procedural/noise.hpp>
 #include <render/model.hpp>
 #include <render/shader.hpp>
+#include <gameplay/player.hpp>
 #include <external/glad.h>
 #include <glm/ext/vector_float2.hpp>
 #define GLFW_INCLUDE_NONE
@@ -17,7 +18,7 @@ namespace cedis {
         ~Render();
 
         int initWindow(const char* vertFile, const char* fragFile);
-        int loop(Shader *shaderProgram, Camera *camera, Model *model);
+        int loop(Shader *shaderProgram, Camera *camera, Player *player);
 
         private:
         int createVertexObjects(GLuint *VAO, GLuint *VBO, GLuint *EBO, std::span<const GLfloat> vertices, std::span<const GLuint> indices);

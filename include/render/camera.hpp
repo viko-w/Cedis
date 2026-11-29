@@ -24,21 +24,14 @@ namespace cedis {
         glm::vec3 Up = glm::vec3(0.0f, 1.0f, 0.0f);
         glm::mat4 cameraMatrix = glm::mat4(1.0f);
 
-        bool firstClick = true;
-        bool lockMouse = false;
-        double lastMouseX = 0.0;
-        double lastMouseY = 0.0;
 
         int width;
         int height;
 
-        float speed = 100.0f;
-        float sensitiviy = 100.0f;
 
         Camera(int width, int height, glm::vec3 position);
 
         void Matrix(Shader &shader, const char *uniform);
         void updateMatrix(float FOVdeg, float nearPlane, float farPlane);
-        void Inputs(GLFWwindow *window, double dt);
     };
 }

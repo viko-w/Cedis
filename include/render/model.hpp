@@ -21,7 +21,7 @@ namespace cedis {
     class Model{
         public:
         Model();
-        void draw(Shader &shader, Camera &camera);
+        void draw(Shader &shader, Camera &camera, glm::vec3 position = {0, 0, 0});
         void loadFromFile(const char* file);
         void loadFromVertices(std::vector<Vertex> vertices, int width, int height);
         void loadTexture(const char* textureFile);

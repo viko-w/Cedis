@@ -21,9 +21,9 @@ namespace cedis {
 
     }
 
-    void Model::draw(Shader &shader, Camera &camera){
+    void Model::draw(Shader &shader, Camera &camera, glm::vec3 position){
         for(unsigned int i = 0; i < meshes.size(); i++){
-            meshes[i].Mesh::draw(shader, camera, matricesMeshes[i]);
+            meshes[i].Mesh::draw(shader, camera, matricesMeshes[i], position);
         }
     }
 

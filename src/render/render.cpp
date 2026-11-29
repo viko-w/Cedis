@@ -94,12 +94,11 @@ namespace cedis{
         camera.Up = glm::normalize(glm::vec3(0, 0, -1));
 
         Player player;
-        Model model = player.getModel();
 
         // Disable VSync
         glfwSwapInterval(0);
 
-        Render::loop(&shaderProgram, &camera, &model);
+        Render::loop(&shaderProgram, &camera, &player);
 
         glDeleteTextures(1, &texture);
         shaderProgram.Delete();
@@ -110,7 +109,7 @@ namespace cedis{
         return 0;
     }
 
-    int Render::loop(Shader *shaderProgram, Camera *camera, Model *model){
+    int Render::loop(Shader *shaderProgram, Camera *camera, Player *player){
         while(!glfwWindowShouldClose(m_window)){
             int windowWidth, windowHeight, framebufferWidth, framebufferHeight;
             glfwGetWindowSize(m_window, &windowWidth, &windowHeight);
@@ -143,11 +142,10 @@ namespace cedis{
             glClearColor(0.85f, 0.85f, 0.90f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-            camera->Inputs(m_window, dt);
+            player->Input(m_window, dt);
             camera->updateMatrix(45.0f, nearPlane, farPlane);
 
-
-            model->draw(*shaderProgram, *camera);
+            player->getModel()->draw(*shaderProgram, *camera, player->getPosition());
 
             
             // Swap front and back buffers
