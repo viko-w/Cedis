@@ -8,16 +8,20 @@ find_package(glm CONFIG REQUIRED)
 set(SOURCE_FILES
     src/main.cpp
 
+    # Graphics
     src/render/render.cpp
     src/render/shader.cpp
     src/render/texture.cpp
     src/render/camera.cpp
     src/render/mesh.cpp
     src/render/model.cpp
-    src/procedural/noise.cpp
     src/render/vbo.cpp
     src/render/ebo.cpp
     src/render/vao.cpp
+    src/procedural/noise.cpp
+
+    # Gameplay
+    src/gameplay/player.cpp
     
     include/external/gl.c
     include/external/stb.cpp

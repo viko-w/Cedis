@@ -1,8 +1,11 @@
+#include <GL/gl.h>
+#include <glm/ext/quaternion_geometric.hpp>
 #include <render/render.hpp>
 
 #include <render/model.hpp>
 #include <render/shader.hpp>
 #include <render/vbo.hpp>
+#include <gameplay/player.hpp>
 
 #include <external/glad.h>
 #include <external/stb_image_write.h>
@@ -61,6 +64,9 @@ namespace cedis{
         glm::mat4 lightModel = glm::mat4(1.0f);
         lightModel = glm::translate(lightModel, lightPos);
 
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 
         shaderProgram.Activate();
 
@@ -83,10 +89,12 @@ namespace cedis{
         glDisable(GL_CULL_FACE);
         glFrontFace(GL_CCW);
 
-        Camera camera(width, height, glm::vec3(0.0f, 300.0f, 800.0f));
-        camera.Orientation = glm::normalize(glm::vec3(0.0f, -0.35f, -1.0f));
+        Camera camera(width, height, glm::vec3(0.0f, 100.0f, 0.0f));
+        camera.Orientation = glm::normalize(glm::vec3(0.0f, -1.0f, 0.0f));
+        camera.Up = glm::normalize(glm::vec3(0, 0, -1));
 
-        Model model = genLandscape();
+        Player player;
+        Model model = player.getModel();
 
         // Disable VSync
         glfwSwapInterval(0);
