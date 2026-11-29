@@ -176,13 +176,13 @@ namespace cedis{
 
     Model Render::genLandscape(int seed){
         int mWidth, mHeight;
-        int tWidth = 200;
-        int tHeight = 200;
+        int tWidth = 800;
+        int tHeight = 800;
 
         Noise::Perlin p1{ seed, tWidth, tHeight};
-        Noise::Perlin p2 = {0, tWidth, tHeight};
+        Noise::Perlin p2 = {Noise::getSeed() + 1, tWidth, tHeight};
         p2.contrast = 2;
-        std::vector<std::vector<uint8_t>> pixels = Noise::composePerlin(ADDITION, p1, p2);
+        std::vector<std::vector<uint32_t>> pixels = Noise::composePerlin(ADDITION, p1, p2, 2);
         std::vector<Vertex> vertices;
 
         for(int i = 0; i < pixels.size(); i++){

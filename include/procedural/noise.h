@@ -21,8 +21,10 @@ namespace cedis {
             bool relativeOffset = false;
         };
         
-        static std::vector<std::vector<uint8_t>> genPerlinNoise(Perlin perlin);
-        static std::vector<std::vector<uint8_t>> composePerlin(ComposeMethod method, Perlin p1, Perlin p2);
+        static std::vector<std::vector<uint32_t>> genPerlinNoise(Perlin perlin);
+        static std::vector<std::vector<uint32_t>> composePerlin(ComposeMethod method, Perlin p1, Perlin p2, uint8_t maxComposeValue = 255);
+
+        static int getSeed() { return noiseSeed;}
 
         private:
         static int noiseSeed;
