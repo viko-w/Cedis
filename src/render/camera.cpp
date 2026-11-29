@@ -1,5 +1,5 @@
-#include "camera.h"
-#include "glad.h"
+#include <render/camera.h>
+#include <external/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>

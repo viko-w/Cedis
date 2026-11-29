@@ -1,9 +1,9 @@
-#include "noise.h"
+#include <procedural/noise.h>
 
+#include <external/stb_image_write.h>
 #include <cmath>
 #include <cstdint>
 #include <ctime>
-#include <stb_image_write.h>
 #include <glm/ext/scalar_uint_sized.hpp>
 
 namespace cedis {

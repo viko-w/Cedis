@@ -1,9 +1,9 @@
 #pragma once
 
-#include "camera.h"
-#include "noise.h"
-#include "model.h"
-#include "shader.h"
+#include <render/camera.h>
+#include <procedural/noise.h>
+#include <render/model.h>
+#include <render/shader.h>
 #include <external/glad.h>
 #include <glm/ext/vector_float2.hpp>
 #define GLFW_INCLUDE_NONE

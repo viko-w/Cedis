@@ -1,13 +1,13 @@
-#include "render.h"
+#include <render/render.h>
 
-#include "glad.h"
-#include "model.h"
-#include "shader.h"
-#include "vbo.h"
+#include <render/model.h>
+#include <render/shader.h>
+#include <render/vbo.h>
+
+#include <external/glad.h>
+#include <external/stb_image_write.h>
 
 #include <cstring>
-#include <stb_image_write.h>
-
 #include <GLFW/glfw3.h>
 #include <cstddef>
 #include <cstdlib>

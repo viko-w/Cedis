@@ -1,11 +1,11 @@
-#include "mesh.h"
-#include "glad.h"
-#include "vbo.h"
-#include "ebo.h"
+#include <render/mesh.h>
+#include <render/vbo.h>
+#include <render/ebo.h>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <external/glad.h>
 #include <string>
 
 namespace cedis {

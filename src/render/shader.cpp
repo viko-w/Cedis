@@ -1,5 +1,5 @@
-#include "shader.h"
-#include "glad.h"
+#include <render/shader.h>
+#include <external/glad.h>
 #include <fstream>
 #include <string>
 #include <iostream>

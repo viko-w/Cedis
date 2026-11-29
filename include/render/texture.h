@@ -1,11 +1,8 @@
 #pragma once
 
+#include <render/shader.h>
 #include <external/glad.h>
 #include <external/stb_image.h>
-
-#include "shader.h"
-
-
 
 namespace cedis {
     class Texture{

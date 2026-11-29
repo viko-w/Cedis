@@ -1,10 +1,11 @@
 #pragma once
 
-#include <vector>
+#include <render/vao.h>
+#include <render/camera.h>
+#include <render/texture.h>
+
 #include <external/glad.h>
-#include "vao.h"
-#include "camera.h"
-#include "texture.h"
+#include <vector>
 
 namespace cedis{
     class Mesh{

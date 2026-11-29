@@ -1,7 +1,7 @@
 #pragma once
 
-#include_next <external/glad.h>
-#include_next <vector>
+#include <external/glad.h>
+#include <vector>
 
 namespace cedis {
     class EBO{

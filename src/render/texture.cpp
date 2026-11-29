@@ -1,5 +1,5 @@
-#include "texture.h"
-#include "glad.h"
+#include <render/texture.h>
+#include <external/glad.h>
 #include <stdexcept>
 
 namespace cedis {

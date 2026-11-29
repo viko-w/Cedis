@@ -1,5 +1,5 @@
-#include "vbo.h"
-#include "glad.h"
+#include <render/vbo.h>
+#include <external/glad.h>
 #include <vector>
 
 namespace cedis {

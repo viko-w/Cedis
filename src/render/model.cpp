@@ -1,9 +1,8 @@
-#include "model.h"
-#include "glad.h"
-#include "mesh.h"
-#include "shader.h"
-#include "texture.h"
-#include "vbo.h"
+#include <render/model.h>
+#include <render/mesh.h>
+#include <render/shader.h>
+#include <render/texture.h>
+#include <render/vbo.h>
 #include <cstring>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
@@ -12,6 +11,7 @@
 #include <glm/ext/vector_float4.hpp>
 #include <glm/gtc/quaternion.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <external/glad.h>
 #include <stdexcept>
 #include <string>
 #include <vector>
