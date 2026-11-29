@@ -1,9 +1,9 @@
 #pragma once
 
-#include <render/camera.h>
-#include <render/mesh.h>
-#include <render/texture.h>
-#include <render/vbo.h>
+#include <render/camera.hpp>
+#include <render/mesh.hpp>
+#include <render/texture.hpp>
+#include <render/vbo.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float2.hpp>
 #include <glm/ext/vector_float3.hpp>

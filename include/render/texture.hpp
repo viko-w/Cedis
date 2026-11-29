@@ -1,6 +1,6 @@
 #pragma once
 
-#include <render/shader.h>
+#include <render/shader.hpp>
 #include <external/glad.h>
 #include <external/stb_image.h>
 

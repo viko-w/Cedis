@@ -1,8 +1,8 @@
-#include <render/render.h>
+#include <render/render.hpp>
 
-#include <render/model.h>
-#include <render/shader.h>
-#include <render/vbo.h>
+#include <render/model.hpp>
+#include <render/shader.hpp>
+#include <render/vbo.hpp>
 
 #include <external/glad.h>
 #include <external/stb_image_write.h>

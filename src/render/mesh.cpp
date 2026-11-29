@@ -1,6 +1,6 @@
-#include <render/mesh.h>
-#include <render/vbo.h>
-#include <render/ebo.h>
+#include <render/mesh.hpp>
+#include <render/vbo.hpp>
+#include <render/ebo.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>

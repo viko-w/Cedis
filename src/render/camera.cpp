@@ -1,4 +1,4 @@
-#include <render/camera.h>
+#include <render/camera.hpp>
 #include <external/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/ext/matrix_float4x4.hpp>

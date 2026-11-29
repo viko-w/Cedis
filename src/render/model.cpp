@@ -1,8 +1,8 @@
-#include <render/model.h>
-#include <render/mesh.h>
-#include <render/shader.h>
-#include <render/texture.h>
-#include <render/vbo.h>
+#include <render/model.hpp>
+#include <render/mesh.hpp>
+#include <render/shader.hpp>
+#include <render/texture.hpp>
+#include <render/vbo.hpp>
 #include <cstring>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/matrix_transform.hpp>

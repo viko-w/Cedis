@@ -1,4 +1,4 @@
-#include <render/shader.h>
+#include <render/shader.hpp>
 #include <external/glad.h>
 #include <fstream>
 #include <string>

@@ -1,4 +1,4 @@
-#include <render/ebo.h>
+#include <render/ebo.hpp>
 #include <external/glad.h>
 #include <vector>
 

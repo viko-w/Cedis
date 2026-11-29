@@ -1,4 +1,4 @@
-#include <render/vbo.h>
+#include <render/vbo.hpp>
 #include <external/glad.h>
 #include <vector>
 
