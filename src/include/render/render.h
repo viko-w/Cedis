@@ -4,11 +4,8 @@
 #include "noise.h"
 #include "model.h"
 #include "shader.h"
-#include "texture.h"
-#include <cstddef>
-#include <glad.h>
+#include <external/glad.h>
 #include <glm/ext/vector_float2.hpp>
-#include <vector>
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 #include <span>

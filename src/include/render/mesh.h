@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "glad.h"
+#include <external/glad.h>
 #include "vao.h"
 #include "camera.h"
 #include "texture.h"
