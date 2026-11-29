@@ -1,8 +1,8 @@
 #pragma once
 
-#include <render/vao.h>
-#include <render/camera.h>
-#include <render/texture.h>
+#include <render/vao.hpp>
+#include <render/camera.hpp>
+#include <render/texture.hpp>
 
 #include <external/glad.h>
 #include <vector>

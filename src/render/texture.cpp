@@ -1,4 +1,4 @@
-#include <render/texture.h>
+#include <render/texture.hpp>
 #include <external/glad.h>
 #include <stdexcept>
 

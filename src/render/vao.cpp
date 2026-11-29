@@ -1,4 +1,4 @@
-#include <render/vao.h>
+#include <render/vao.hpp>
 #include <external/glad.h>
 
 namespace cedis {

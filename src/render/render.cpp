@@ -1,8 +1,11 @@
-#include <render/render.h>
+#include <GL/gl.h>
+#include <glm/ext/quaternion_geometric.hpp>
+#include <render/render.hpp>
 
-#include <render/model.h>
-#include <render/shader.h>
-#include <render/vbo.h>
+#include <render/model.hpp>
+#include <render/shader.hpp>
+#include <render/vbo.hpp>
+#include <gameplay/player.hpp>
 
 #include <external/glad.h>
 #include <external/stb_image_write.h>
@@ -61,6 +64,9 @@ namespace cedis{
         glm::mat4 lightModel = glm::mat4(1.0f);
         lightModel = glm::translate(lightModel, lightPos);
 
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 
         shaderProgram.Activate();
 
@@ -83,15 +89,16 @@ namespace cedis{
         glDisable(GL_CULL_FACE);
         glFrontFace(GL_CCW);
 
-        Camera camera(width, height, glm::vec3(0.0f, 300.0f, 800.0f));
-        camera.Orientation = glm::normalize(glm::vec3(0.0f, -0.35f, -1.0f));
+        Camera camera(width, height, glm::vec3(0.0f, 100.0f, 0.0f));
+        camera.Orientation = glm::normalize(glm::vec3(0.0f, -1.0f, 0.0f));
+        camera.Up = glm::normalize(glm::vec3(0, 0, -1));
 
-        Model model = genLandscape();
+        Player player;
 
         // Disable VSync
         glfwSwapInterval(0);
 
-        Render::loop(&shaderProgram, &camera, &model);
+        Render::loop(&shaderProgram, &camera, &player);
 
         glDeleteTextures(1, &texture);
         shaderProgram.Delete();
@@ -102,7 +109,7 @@ namespace cedis{
         return 0;
     }
 
-    int Render::loop(Shader *shaderProgram, Camera *camera, Model *model){
+    int Render::loop(Shader *shaderProgram, Camera *camera, Player *player){
         while(!glfwWindowShouldClose(m_window)){
             int windowWidth, windowHeight, framebufferWidth, framebufferHeight;
             glfwGetWindowSize(m_window, &windowWidth, &windowHeight);
@@ -135,11 +142,11 @@ namespace cedis{
             glClearColor(0.85f, 0.85f, 0.90f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-            camera->Inputs(m_window, dt);
+            player->Input(m_window, dt);
             camera->updateMatrix(45.0f, nearPlane, farPlane);
 
-
-            model->draw(*shaderProgram, *camera);
+            player->getModel()->draw(*shaderProgram, *camera, player->getPosition());
+            camera->Position = player->getPosition() + glm::vec3(0, 100, 0);
 
             
             // Swap front and back buffers

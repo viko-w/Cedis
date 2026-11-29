@@ -1,9 +1,9 @@
 #pragma once
 
-#include <render/camera.h>
-#include <render/mesh.h>
-#include <render/texture.h>
-#include <render/vbo.h>
+#include <render/camera.hpp>
+#include <render/mesh.hpp>
+#include <render/texture.hpp>
+#include <render/vbo.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 #include <glm/ext/vector_float2.hpp>
 #include <glm/ext/vector_float3.hpp>
@@ -21,7 +21,7 @@ namespace cedis {
     class Model{
         public:
         Model();
-        void draw(Shader &shader, Camera &camera);
+        void draw(Shader &shader, Camera &camera, glm::vec3 position = {0, 0, 0});
         void loadFromFile(const char* file);
         void loadFromVertices(std::vector<Vertex> vertices, int width, int height);
         void loadTexture(const char* textureFile);

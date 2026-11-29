@@ -1,4 +1,4 @@
-#include <procedural/noise.h>
+#include <procedural/noise.hpp>
 
 #include <external/stb_image_write.h>
 #include <cmath>
