@@ -24,8 +24,8 @@
 
 
 namespace cedis{
-    const unsigned int width = 800;
-    const unsigned int height = 800;
+    const unsigned int width = 1280;
+    const unsigned int height = 720;
     constexpr float nearPlane = 0.001f;
     constexpr float farPlane = 3000.0f;
 
@@ -143,11 +143,10 @@ namespace cedis{
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
             player->Input(m_window, dt);
+            camera->Position = player->getPosition() + glm::vec3(0, 10, 0);
             camera->updateMatrix(45.0f, nearPlane, farPlane);
-
             player->getModel()->draw(*shaderProgram, *camera, player->getPosition());
-            camera->Position = player->getPosition() + glm::vec3(0, 100, 0);
-
+            
             
             // Swap front and back buffers
             glfwSwapBuffers(m_window);
