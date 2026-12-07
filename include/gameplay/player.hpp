@@ -1,5 +1,7 @@
 #pragma once
 
+#include <render/camera.hpp>
+#include <render/shader.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <render/model.hpp>
 #include <render/texture.hpp>
@@ -12,11 +14,13 @@ namespace cedis{
         Model *getModel() { return &playerModel; }
         glm::vec3 getPosition() { return position; }
 
-        void Input(GLFWwindow *window, double dt);
+        void Update(GLFWwindow *window, Shader *shader, Camera *camera, double dt);
 
         private:
         Model loadPlayerModel(const char *texPath);
         Model playerModel;
+
+        void Input(GLFWwindow *window, double dt);
 
         glm::vec3 position;
 

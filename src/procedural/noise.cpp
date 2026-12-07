@@ -65,12 +65,12 @@ namespace cedis {
                 if(val > 1.0f) val = 1.0f;
                 else if (val < -1.0f) val = -1.0f;
 
-                int color = (int)(((val + 1.0f) * 0.5f) * 255);
+                int color = (int)(((val + 1.0f) * 0.5f) * maxColorValue);
 
                 pixels[index] = color;
                 pixels[index + 1] = color;
                 pixels[index + 2] = color;
-                pixels[index + 3] = 255;
+                pixels[index + 3] = maxColorValue;
 
                 data[x].push_back(color);
             }
@@ -82,14 +82,14 @@ namespace cedis {
     }
 
     glm::vec2 Noise::randomGradient(int ix, int iy) {
-        uint32_t h = (uint32_t)ix * 374761393u
-                + (uint32_t)iy * 668265263u
-                + (uint32_t)noiseSeed * 1442695041u;
+        uint32_t h = (uint32_t)ix * xMultiplier
+                + (uint32_t)iy * yMultiplier
+                + (uint32_t)noiseSeed * seedMultiplier;
 
-        h = (h ^ (h >> 13)) * 1274126177u;
-        h ^= h >> 16;
+        h = (h ^ (h >> preMultiplyMixShift)) * avalancheMultiplier;
+        h ^= h >> finalMixShift;
 
-        float angle = (h / 4294967296.0f) * 6.28318530718f;
+        float angle = (h / hashValueRange) * fullRotationRadians;
 
         glm::vec2 v;
         v.x = cos(angle);

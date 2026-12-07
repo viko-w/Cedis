@@ -32,5 +32,22 @@ namespace cedis {
         static float dotGridGradient(int ix, int iy, float x, float y);
         static glm::vec2 randomGradient(int ix, int iy);
         static float interpolate(float a0, float a1, float w);
+
+
+        static constexpr uint8_t maxColorValue = 255;
+
+        // Hash constants. Changing values changes noise
+        static constexpr uint32_t xMultiplier = 374761393u;
+        static constexpr uint32_t yMultiplier = 668265263u;
+        static constexpr uint32_t seedMultiplier = 1442695041u;
+        static constexpr uint32_t avalancheMultiplier = 1274126177u;
+
+        static constexpr uint8_t preMultiplyMixShift = 13;
+        static constexpr uint8_t finalMixShift = 16;
+
+        static constexpr float hashValueRange = 4294967296.0f;          // 2^32
+        static constexpr float fullRotationRadians = 6.28318530718f;    // 2π
+
+
     };
 }

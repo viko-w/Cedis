@@ -1,3 +1,4 @@
+#include <core/vectors.hpp>
 #include <render/camera.hpp>
 #include <external/glad.h>
 #include <GLFW/glfw3.h>
@@ -18,12 +19,19 @@ namespace cedis {
         Position = position;
     }
 
-    void Camera::updateMatrix(float FOVdeg, float nearPlane, float farPlane){
+    void Camera::Update(intvec2 windowSize, glm::vec3 playerPosition){
+        width = windowSize.x;
+        height = windowSize.y;
+
+        Position = playerPosition + glm::vec3(0, 10, 0);
+        updateMatrix();
+    }
+
+    void Camera::updateMatrix(){
         glm::mat4 view = glm::mat4(1.0f);
         glm::mat4 projection;
 
         float aspect = static_cast<float>(width) / height;
-        float halfHeight = 4.0f;
         float halfWidth = halfHeight * aspect;
         projection = glm::ortho(-halfWidth, halfWidth,
                                 -halfHeight, halfHeight,

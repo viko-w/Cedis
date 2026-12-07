@@ -1,3 +1,5 @@
+#include <render/camera.hpp>
+#include <render/shader.hpp>
 #include <GLFW/glfw3.h>
 #include <render/model.hpp>
 #include <render/vbo.hpp>
@@ -11,6 +13,11 @@ namespace cedis {
         playerModel = loadPlayerModel(texPath);
 
         position = {0, 0, 0};
+    }
+
+    void Player::Update(GLFWwindow *window, Shader *shader, Camera *camera, double dt){
+        Input(window, dt);
+        getModel()->draw(*shader, *camera, getPosition());
     }
 
     Model Player::loadPlayerModel(const char *texPath){
@@ -48,7 +55,7 @@ namespace cedis {
     void Player::Input(GLFWwindow *window, double dt){
         float deltaSpeed = speed * dt;
 
-        // WASD controls
+        // ——— WASD controls ———
         if(glfwGetKey(window, GLFW_KEY_W)){
             position.z -= deltaSpeed;
         }

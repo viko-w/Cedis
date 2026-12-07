@@ -16,23 +16,26 @@
 #include <glm/gtx/vector_angle.hpp>
 
 #include <render/shader.hpp>
+#include <core/vectors.hpp>
 
 namespace cedis {
     class Camera{
         public:
+        Camera(int width, int height, glm::vec3 position);
+        void Update(intvec2 windowSize, glm::vec3 playerPosition);
+
+        void Matrix(Shader &shader, const char *uniform);
+        void updateMatrix();
+
         glm::vec3 Position;
         glm::vec3 Orientation = glm::vec3(0.0f, 0.0f, -1.0f);
         glm::vec3 Up = glm::vec3(0.0f, 1.0f, 0.0f);
         glm::mat4 cameraMatrix = glm::mat4(1.0f);
 
-
         int width;
         int height;
 
-
-        Camera(int width, int height, glm::vec3 position);
-
-        void Matrix(Shader &shader, const char *uniform);
-        void updateMatrix(float FOVdeg, float nearPlane, float farPlane);
+        private:
+        const float halfHeight = 4.0f;
     };
 }

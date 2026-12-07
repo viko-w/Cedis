@@ -6,6 +6,7 @@
 #include <render/shader.hpp>
 #include <render/vbo.hpp>
 #include <gameplay/player.hpp>
+#include <core/vectors.hpp>
 
 #include <external/glad.h>
 #include <external/stb_image_write.h>
@@ -43,6 +44,7 @@ namespace cedis{
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+        
         m_window = glfwCreateWindow(width, height, "Spooky Amdus Window", NULL, NULL);
         if(!m_window){
             glfwTerminate();
@@ -111,16 +113,14 @@ namespace cedis{
 
     int Render::loop(Shader *shaderProgram, Camera *camera, Player *player){
         while(!glfwWindowShouldClose(m_window)){
-            int windowWidth, windowHeight, framebufferWidth, framebufferHeight;
-            glfwGetWindowSize(m_window, &windowWidth, &windowHeight);
-            glfwGetFramebufferSize(m_window, &framebufferWidth, &framebufferHeight);
-            if (windowWidth == 0 || windowHeight == 0 || framebufferWidth == 0 || framebufferHeight == 0) {
+            intvec2 windowSize, frameBufferSize;
+            glfwGetWindowSize(m_window, &windowSize.x, &windowSize.y);
+            glfwGetFramebufferSize(m_window, &frameBufferSize.x, &frameBufferSize.y);
+            if (windowSize.x == 0 || windowSize.y == 0 || frameBufferSize.x == 0 || frameBufferSize.y == 0) {
                 glfwPollEvents();
                 continue;
             }
-            glViewport(0, 0, framebufferWidth, framebufferHeight);
-            camera->width = windowWidth;
-            camera->height = windowHeight;
+            glViewport(0, 0, frameBufferSize.x, frameBufferSize.y);
 
             crntTime = glfwGetTime();
             timeDiff = crntTime - prevTime;
@@ -138,20 +138,14 @@ namespace cedis{
             dt = crntTime - deltaPrevTime;
             deltaPrevTime = crntTime;
             
-            // Render
             glClearColor(0.85f, 0.85f, 0.90f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-            player->Input(m_window, dt);
-            camera->Position = player->getPosition() + glm::vec3(0, 10, 0);
-            camera->updateMatrix(45.0f, nearPlane, farPlane);
-            player->getModel()->draw(*shaderProgram, *camera, player->getPosition());
-            
-            
-            // Swap front and back buffers
-            glfwSwapBuffers(m_window);
+            player->Update(m_window, shaderProgram, camera, dt);
+            camera->Update(windowSize, player->getPosition());
 
-            // Poll for processed events
+            
+            glfwSwapBuffers(m_window);
             glfwPollEvents();
         }
         return 0;
