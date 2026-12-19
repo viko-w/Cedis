@@ -6,6 +6,7 @@
 #include <render/shader.hpp>
 #include <render/vbo.hpp>
 #include <gameplay/player.hpp>
+#include <gameplay/entity.hpp>
 #include <core/vectors.hpp>
 
 #include <external/glad.h>
@@ -30,7 +31,10 @@ namespace cedis{
     constexpr float nearPlane = 0.001f;
     constexpr float farPlane = 3000.0f;
 
+    std::vector<Entity*> g_entities;
+
     Render::Render() {  }
+    Render::~Render() = default;
 
 
     int Render::initWindow(const char* vertFile, const char* fragFile){
@@ -96,11 +100,12 @@ namespace cedis{
         camera.Up = glm::normalize(glm::vec3(0, 0, -1));
 
         Player player;
+        g_entities.push_back(&player);
 
         // Disable VSync
         glfwSwapInterval(0);
 
-        Render::loop(&shaderProgram, &camera, &player);
+        Render::loop(&shaderProgram, &camera);
 
         glDeleteTextures(1, &texture);
         shaderProgram.Delete();
@@ -111,7 +116,7 @@ namespace cedis{
         return 0;
     }
 
-    int Render::loop(Shader *shaderProgram, Camera *camera, Player *player){
+    int Render::loop(Shader *shaderProgram, Camera *camera){
         while(!glfwWindowShouldClose(m_window)){
             intvec2 windowSize, frameBufferSize;
             glfwGetWindowSize(m_window, &windowSize.x, &windowSize.y);
@@ -141,9 +146,11 @@ namespace cedis{
             glClearColor(0.85f, 0.85f, 0.90f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-            player->Update(m_window, shaderProgram, camera, dt);
-            camera->Update(windowSize, player->getPosition());
-
+            for(auto entity : g_entities){
+                entity->Update(m_window, shaderProgram, camera, dt);
+                if(dynamic_cast<Player*>(entity) != nullptr)
+                    camera->Update(windowSize, entity->getPosition());
+            }
             
             glfwSwapBuffers(m_window);
             glfwPollEvents();

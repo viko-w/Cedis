@@ -22,6 +22,7 @@ set(SOURCE_FILES
 
     # Gameplay
     src/gameplay/player.cpp
+    src/gameplay/entity.cpp
     
     include/external/gl.c
     include/external/stb.cpp
