@@ -7,4 +7,10 @@ namespace cedis{
     struct intvec3{
         int x, y, z;
     };
+    struct uintvec2{
+        unsigned int x, y;
+    };
+    struct uintvec3{
+        unsigned int x, y, z;
+    };
 }
