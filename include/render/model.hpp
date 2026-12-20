@@ -1,5 +1,6 @@
 #pragma once
 
+#include <core/vectors.hpp>
 #include <render/camera.hpp>
 #include <render/mesh.hpp>
 #include <render/texture.hpp>
@@ -24,7 +25,7 @@ namespace cedis {
         void draw(Shader &shader, Camera &camera, glm::vec3 position = {0, 0, 0});
         void loadFromFile(const char* file);
         void loadFromVertices(std::vector<Vertex> vertices, int width, int height);
-        void loadTexture(const char* textureFile);
+        void loadTexture(const char* textureFile, uintvec2 imageSize = {0,0}, uintvec2 imageOffset = {0,0});
 
         private:
         std::vector<unsigned char> getData();

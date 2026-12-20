@@ -1,3 +1,4 @@
+#include <core/vectors.hpp>
 #include <render/model.hpp>
 #include <render/mesh.hpp>
 #include <render/shader.hpp>
@@ -59,10 +60,10 @@ namespace cedis {
         matricesMeshes.emplace_back(1.0f);
     }
 
-    void Model::loadTexture(const char *textureFile){
+    void Model::loadTexture(const char *textureFile, uintvec2 imageSize, uintvec2 imageOffset){
         std::vector<Texture> textures;
         
-        Texture texture = Texture(textureFile, "diffuse", loadedTex.size());
+        Texture texture = Texture(textureFile, "diffuse", loadedTex.size(), imageSize, imageOffset);
         textures.push_back(texture);
         loadedTex.push_back(texture);
         loadedTexName.push_back(textureFile);
