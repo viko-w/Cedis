@@ -43,6 +43,10 @@ build/
 Build/
 build-*/
 
+# Content directories
+textures/
+data/
+
 # CMake generated files
 CMakeFiles/
 CMakeCache.txt
