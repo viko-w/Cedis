@@ -1,4 +1,5 @@
 #include <core/vectors.hpp>
+#include <core/filestream.hpp>
 #include <render/model.hpp>
 #include <render/mesh.hpp>
 #include <render/shader.hpp>

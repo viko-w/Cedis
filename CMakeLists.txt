@@ -8,6 +8,9 @@ find_package(glm CONFIG REQUIRED)
 set(SOURCE_FILES
     src/main.cpp
 
+    # Core
+    src/core/filestream.cpp
+
     # Graphics
     src/render/render.cpp
     src/render/shader.cpp

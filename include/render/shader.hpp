@@ -4,8 +4,6 @@
 #include <string>
 
 namespace cedis {
-    // TODO: move to separate header eventually?
-    std::string getFileContents(const char* filename);
 
     class Shader{
         public:
